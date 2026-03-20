@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        const button = <button>Good Job</button>
+        const paragraph = <p>paragraph text</p>
+
+        const div = (
+            
+            <div>
+                <p>Cottons socks</p>
+                <p>Price: 10 Rs</p>
+                <button onClick={() => addItem(10)}>Buy socks</button>
+                <p></p>
+                <p>T shirts</p>
+                <p>Price: 20 Rs</p>
+                <button onClick={() => addItem(20)}>Buy Tshirt</button>
+                <p></p>
+                <p>Total cose is {total}</p>
+            </div>
+        );
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>
