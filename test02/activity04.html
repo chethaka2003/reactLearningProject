@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+        function App(){
+
+            const inputText = document.getElementById('text')
+
+            const [number,setNumber] = React.useState(0)
+
+            const [text,setText] = React.useState('')
+
+            function getText(event){
+                setText("hello "+event.target.value)
+                
+            }
+
+            function resetText(){
+                setText('')
+                inputText.value = ""
+            }
+
+            function setExample(){
+                setText("Kanthi")
+                inputText.value = "Kanthi"
+
+            }
+            
+            return(
+                <>
+                    <CreateCounter
+                        number = {number}
+                        setNumber = {setNumber}
+                    />
+                    <CreateCounter
+                        number = {number}
+                        setNumber = {setNumber}
+                    />
+
+                    <button
+                        onClick={()=>{
+                            setNumber(0)
+                        }}
+                    >Reset</button>
+
+                    <br></br>
+                    <input 
+                        type="text"
+                        placeholder="Monawahari ghpn"
+                        onChange={getText}
+                        id="text"
+                    ></input>
+                    <button
+                        onClick={resetText}
+                    >Reset
+                    </button>
+                    <button
+                        onClick={setExample}
+                    >Example
+                    </button>
+                    <br></br>
+                    {text}
+                </>
+            )
+           
+        }
+
+        function CreateCounter({number,setNumber}){
+
+             function updateNumber(){
+                setNumber(number+1)
+            }
+
+            const result = number<=0 ? 
+                    <button
+                        onClick={updateNumber} >
+                        Clicked {number} times
+                    
+                    </button> 
+                        : 
+                    <button
+                        onClick={updateNumber} >
+                        Clicked {number} time
+                    </button>
+
+            return(
+                <>
+                    {result}
+                    
+                </>
+            )
+        }
+
+        const container = document.querySelector(".js-container")
+        ReactDOM.createRoot(container).render(<App/>)
+    </script>
+</body>
+</html>
