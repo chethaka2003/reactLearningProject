@@ -60,7 +60,10 @@
 
         function ChatInput({chatMessages,setChatMessage}){
 
+            
+
             const [inputText,setinputText] = React.useState('');
+            const[isLoading,setIsLoading] = React.useState(true);
             
             function saveInputText(event){
                 setinputText(event.target.value)
@@ -77,31 +80,47 @@
 
             async function sendMessage(){
 
-
-
-                const newChatMessges =  [...chatMessages,{
-                    message:inputText,
-                    sender:'user',
-                    id:crypto.randomUUID()
-                }]
                 
 
-                setChatMessage(newChatMessges);
-                setinputText('')
+                if(isLoading&& !inputText==''){
 
-                setChatMessage([...newChatMessges,{
-                    message:"Loading",
-                    sender:'robot',
-                    id:crypto.randomUUID()
-                }])
                 
-                const response = await Chatbot.getResponseAsync(inputText)
+                    const newChatMessges =  [...chatMessages,{
+                        message:inputText,
+                        sender:'user',
+                        id:crypto.randomUUID()
+                    }]
+                    
 
-                setChatMessage([...newChatMessges,{
-                    message:response,
-                    sender:'robot',
-                    id:crypto.randomUUID()
-                }])
+                    setChatMessage(newChatMessges);
+                    setinputText('')
+
+                    setChatMessage([...newChatMessges,{
+                        message:"Loading",
+                        sender:'robot',
+                        id:crypto.randomUUID()
+                    }])
+                    
+                    setIsLoading(false)
+                    const response = await Chatbot.getResponseAsync(inputText)
+
+                    
+
+                    setChatMessage([...newChatMessges,{
+                        message:response,
+                        sender:'robot',
+                        id:crypto.randomUUID()
+                    }])
+
+                    setIsLoading(true)
+                }
+
+                else if(inputText == ''){
+                    alert("Hariyata balala input eka gahapn httige pto")
+                }
+                else{
+                    alert("wait until massage send")
+                }    
 
                 
             }
