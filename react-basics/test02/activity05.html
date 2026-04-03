@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .test-button-on{
+            background-color: rgb(25,135,84);
+        }
+
+        .test-button-off{
+            background-color: rgb(220,53,69);
+        }
+    </style>
+</head>
+<body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function App(){
+
+            const [isButtonOn,setIsButtonOn] = React.useState("False")
+
+            const [isPwdVisible,setIsPwdVisible] = React.useState(false)
+
+            const [currentTime,setCurrentTime] = React.useState(dayjs().format("HH:mm:ss"))
+
+            React.useEffect(() => {
+                setInterval(() => {
+                 setTime(dayjs().format('HH:mm:ss'));
+                 }, 1000);
+            },[])
+
+            function changeButton(){
+                if (isButtonOn == "True"){
+                    setIsButtonOn("False")
+                }
+                else{
+                    setIsButtonOn("True")
+                }
+            }
+
+            function showPwd(){
+                if(isPwdVisible){
+                    setIsPwdVisible(false)
+                }
+                else{
+                    setIsPwdVisible(true)
+                }
+            }
+
+            return(
+                <>
+                    <button
+                        onClick={changeButton} 
+                        className={isButtonOn=="True"?'test-button-on':'test-button-off'}>
+                        {isButtonOn}
+                    </button>
+                    <br></br>
+                    <br></br>
+                    <input 
+                        type = "text"
+                        placeholder = "Email"
+                        className = "user-email">
+                    </input>
+                    <br></br>
+                    <input 
+                        type = {isPwdVisible? 'text':'password'}
+                        placeholder = "password"
+                        className = "user-password">
+                    </input>
+                    <button
+                        onClick={showPwd} 
+                        >
+                        Show
+                    </button>   
+                </>
+            )
+        }
+
+
+        const container = document.querySelector(".js-container")
+        ReactDOM.createRoot(container).render(<App/>)
+    </script>
+    
+</body>
+</html>
