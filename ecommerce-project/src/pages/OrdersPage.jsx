@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import Header from '../components/Header'
 import './ordersPage.css'
 
@@ -53,11 +54,11 @@ export default function OrderPage(){
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
 
             <div className="product-image-container">
@@ -81,11 +82,11 @@ export default function OrderPage(){
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -132,11 +133,11 @@ export default function OrderPage(){
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
