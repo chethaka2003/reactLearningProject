@@ -1,20 +1,27 @@
 import Header from '../components/Header'
 import './HomePage.css'
-import { products } from '../../../starting-code/data/products'
 import axios from 'axios'
+import { formatMoney } from '../../utils/money'
+import { useEffect , useState } from 'react'
+export default function HomePage({ cart }) {
 
-export default function HomePage() {
+    const [products , setProducts] = useState([]);
+    
 
-    axios.get('http://localhost:3000/api/products').then(
+    useEffect(()=>{
+        axios.get('/api/products').then(
         (response)=>{
-            console.log(response.data)
+            setProducts(response.data)
         }
     )
+
+    },[])
+    
 
     return (
         <>
 
-            <Header />
+            <Header cart={cart}/>
 
             <title>Home</title>
 
@@ -42,7 +49,7 @@ export default function HomePage() {
                                 </div>
 
                                 <div className="product-price">
-                                    {(product.priceCents/100).toFixed(2)}
+                                    ${formatMoney(product.priceCents)}
                                 </div>
 
                                 <div className="product-quantity-container">

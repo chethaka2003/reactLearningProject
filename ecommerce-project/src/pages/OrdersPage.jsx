@@ -2,12 +2,12 @@ import { Link } from 'react-router'
 import Header from '../components/Header'
 import './ordersPage.css'
 
-export default function OrderPage(){
+export default function OrderPage({cart}){
     return(
         <>
             <title>Orders</title>
             
-            <Header/>
+            <Header cart={cart}/>
             <div className="orders-page">
       <div className="page-title">Your Orders</div>
 
